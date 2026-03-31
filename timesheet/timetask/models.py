@@ -20,7 +20,7 @@ class Task(models.Model):
         return self.name
 
 class Timesheet(models.Model):
-    data=models.DateField()
+    entry_date=models.DateField()
     project=models.ForeignKey(Project,on_delete=models.CASCADE)
     module=models.ForeignKey(Module,on_delete=models.CASCADE)
     task=models.ForeignKey(Task,on_delete=models.CASCADE)
@@ -28,4 +28,4 @@ class Timesheet(models.Model):
     description=models.TextField()
 
     def __str__(self):
-        return f"{self.project} - {self.task} - {self.date}"
+      return f"{self.project} | {self.task} | {self.entry_date}"

@@ -5,17 +5,18 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body class="bg-light">
+<body class="bg-dark-subtle">
 
 <div class="container mt-5">
 
     <div class="d-flex justify-content-between mb-3">
         <h2>Timesheet Entries</h2>
-        <a href="/timetask/add/" class="btn btn-success">+ Add Entry</a>
+        <a href="{% url 'add_entry' %}" class="btn btn-success">+ Add Entry</a>
     </div>
+    <div class="card shadow p-3 bg-secondary-subtle">
+       <div class="table-responsive">
 
-    <div class="card shadow p-3">
-        <table class="table table-bordered table-hover">
+        <table class="table table-bordered table-hover ">
             <thead class="table-dark">
                 <tr>
                     <th>Date</th>
@@ -30,17 +31,17 @@
 
             <tbody>
                 {% for entry in entries %}
-                <tr>
-                    <td>{{ entry.data|date:"d-m-Y" }}</td>
+                <tr class="table-secondary-subtle">
+                    <td>{{ entry.entry_date|date:"d-m-Y" }}</td>
                     <td>{{ entry.project }}</td>
                     <td>{{ entry.module }}</td>
                     <td>{{ entry.task }}</td>
                     <td>{{ entry.hours }}</td>
                     <td>{{ entry.description }}</td>
-                    <td >
-                        <a href="/timetask/edit/{{ entry.id }}/" class="btn btn-warning btn-sm m-2">Edit</a>
-                        <br>
-                        <a href="/timetask/delete/{{ entry.id }}/" class="btn btn-danger btn-sm">Delete</a>
+                    <td class="d-flex gap-2">
+                        <a href="{% url 'update_entry' entry.id %}" class="btn btn-secondary">Edit</a>
+                        <br><br>
+                        <a href="{% url 'delete_entry' entry.id %}" class="btn btn-danger">Delete</a>
 
                     </td>
                 </tr>
@@ -52,6 +53,7 @@
             </tbody>
 
         </table>
+    </div>
     </div>
 
 </div>
